@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEA Facebook Database — Cyclone</title>
+
+  <!-- Uses your main style.css (fonts, glass buttons), then the cyclone's own styles --> 
+  <link rel="stylesheet" href="https://use.typekit.net/dni4kqb.css">   <!-- Adobe Fonts: Prestige Elite Std -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cyclone.css">
+</head>
+<body>
+
+  <!-- The storm. cyclone.js fills this in. -->
+  <div id="storm">
+    <div id="field"></div>
+  </div>
+
+  <!-- TOP: the title logo (top left), the same as the wall view. Click it for the About panel. -->
+  <!-- TITLE LOGO: the logo is images/title-logo-trimmed.png
+       (or change the file name below). If the file isn't there, the title
+       shows as text instead. -->
+  <!-- Clicking the title logo opens and closes the About panel.
+       Clicking anywhere outside the panel closes it too. -->
+  <h1 class="site-title">
+    <button class="site-title-button" popovertarget="eye-about" aria-label="Southeast Asian Facebook Database: open About">
+      <img class="site-logo" src="images/title-logo-trimmed.png" alt="" onerror="this.remove()">
+      <span class="site-title-text">Southeast Asian Facebook Database</span>
+    </button>
+  </h1>
+
+
+  <!-- The eye: the calm centre. Just a picture: clicks go through to the storm. -->
+  <div id="eye" aria-hidden="true">
+    <span class="eye-title">SEA Facebook Database</span>
+  </div>
+
+  <!-- About panel (text is copied from the About section in index.html) -->
+  <div id="eye-about" class="glass about-panel" popover>
+    <button class="about-close" popovertarget="eye-about" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>About</h2>
+    <div id="eye-about-text"></div>
+  </div>
+
+  <a class="glass view-switch" href="index.html">Wall view</a>
+
+  <!-- Controls -->
+  <nav class="controls" aria-label="Search and filters">
+    <div class="controls-row">
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/>
+        </svg>
+        <input id="search" class="glass" type="search" placeholder="Search the storm…">
+        <span id="count">Loading…</span>
+      </div>
+      <button id="pause" class="glass">Pause</button>
+    </div>
+    <div class="controls-row">
+      <select id="filter-tag" class="glass"><option value="">All tags</option></select>
+      <select id="filter-label" class="glass"><option value="">All labels</option></select>
+      <select id="filter-collection" class="glass"><option value="">All collections</option></select>
+    </div>
+  </nav>
+
+  <!-- Pop-up for a clicked image -->
+  <dialog id="cy-viewer">
+    <button class="cy-close" aria-label="Close">×</button>
+    <div class="cy-body">
+      <img id="cy-image" alt="">
+      <h2 id="cy-title"></h2>
+      <p id="cy-meta"></p>
+      <p id="cy-tags"></p>
+      <div id="cy-comments"></div>
+    </div>
+  </dialog>
+
+  <script src="multi-filter.js"></script>   <!-- lets the tag, label and collection menus hold several picks -->
+  <script src="cyclone.js"></script>
+</body>
+</html>

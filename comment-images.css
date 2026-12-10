@@ -1,0 +1,97 @@
+/* =========================================================
+   Comment images
+   Images posted inside archived comments, and the pop-up
+   that shows one larger with its caption, author and tags.
+   app.js loads this file automatically.
+   ========================================================= */
+
+/* The thumbnail inside a comment, under the text bubble */
+.comment-image {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.comment-image img {
+  display: block;
+  max-width: 220px;          /* change to make comment thumbnails bigger or smaller */
+  max-height: 220px;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #e4e6eb;
+  transition: opacity 0.2s;
+}
+.comment-image:hover img { opacity: 0.85; }
+
+.reply .comment-image img { max-width: 180px; max-height: 180px; }
+
+/* The enlarged pop-up, which opens on top of the archive pop-up */
+#comment-image-viewer {
+  border: none;
+  padding: 24px;
+  width: min(640px, 92vw);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+#comment-image-viewer::backdrop { background: rgba(0, 0, 0, 0.5); }
+
+.ci-image {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  margin: 0 auto;
+}
+
+.ci-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.ci-caption {
+  margin: 16px 0 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #161514;
+}
+
+.ci-author {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #65676b;
+}
+
+.ci-tags { margin: 6px 0 0; }
+
+/* "From the post: …" link in the enlarged view */
+.ci-post-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: #161514;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ci-post-link:hover { color: #65676b; }
+
+/* Comment images in the grid: marked with a small speech-bubble icon */
+.comment-icon {
+  display: inline-block;
+  vertical-align: -1px;
+  margin-right: 5px;
+}
+
+#comment-image-viewer [hidden] { display: none; }

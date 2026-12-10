@@ -1,0 +1,500 @@
+/* ---------- Fonts ----------
+   To change the font for the whole site, change --font below.
+
+   Using a font already on most computers:
+     --font: Georgia, serif;
+     --font: "Helvetica Neue", Arial, sans-serif;
+     --font: "Courier New", monospace;
+
+   Using a Google Font (fonts.google.com):
+     1. Pick a font, click "Get font", then "Get embed code".
+     2. Copy the <link> lines into index.html (where it says FONTS).
+     3. Put the font's name here, e.g.  --font: "Space Grotesk", sans-serif;
+
+   --title-font is for the big title only, so it can be different.
+*/
+:root {
+  --font: "prestige-elite-std", monospace;   /* Adobe Fonts kit, linked in index.html and cyclone.html */
+  --title-font: var(--font);
+  --accent: #1877f2;   /* the blue of the buttons, search box and dropdowns */
+}
+
+/* ---------- Basic page setup ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: #ffffff;
+  color: #161514;
+}
+
+/* ---------- "Glass" style ----------
+   The frosted, slightly see-through look shared by the info button,
+   the about panel and every control at the bottom.
+   Change the background to #ffffff for solid white instead. */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);   /* Safari */
+  backdrop-filter: blur(10px) saturate(1.2);           /* blurs the images behind */
+  border: 1px solid rgba(180, 180, 180, 0.25);
+  border-radius: 6px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10), 0 1.5px 6px rgba(0, 0, 0, 0.08);
+  color: #161514;
+}
+
+/* ---------- Top: title and info button ---------- */
+.site-title {
+  position: fixed;           /* stays in place while the page scrolls */
+  top: 20px;
+  left: 24px;
+  z-index: 20;
+  margin: 0;
+  font-family: var(--title-font);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  /* a soft white glow so the title stays readable over images */
+  text-shadow: 0 0 12px #fff, 0 0 4px #fff;
+  pointer-events: none;      /* clicks go through to the images underneath */
+}
+
+/* Your title logo (see TITLE LOGO in index.html and cyclone.html).
+   Change the height to make it bigger or smaller; the width follows. */
+.site-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+/* While the logo is there, the text title is hidden but still read out by
+   screen readers. If the logo file is missing, the text shows instead. */
+.site-logo + .site-title-text {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The title logo is a button: clicking it opens the About panel */
+.site-title-button {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;      /* the title itself lets clicks through; the logo doesn't */
+  transition: opacity 0.2s;
+}
+.site-title-button:hover { opacity: 0.75; }
+.site-title-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* The About panel: opens in the centre of the screen */
+.about-panel {
+  position: fixed;
+  inset: 0;                  /* with margin: auto, centres the panel */
+  margin: auto;
+  width: min(640px, calc(100vw - 48px));
+  height: fit-content;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;          /* scrolls if the text is ever longer than the screen */
+  padding: 28px 32px;
+  background: rgba(255, 255, 255, 0.95);
+  /* justified text, last line of each paragraph left-aligned. The panel is
+     wide enough that no words need splitting with a hyphen. */
+  text-align: justify;
+  text-align-last: left;
+  hyphens: manual;
+}
+/* The × in the top-right corner of the About panel */
+.about-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 18px;   /* the size of the × */
+  line-height: 1;
+  color: var(--accent);
+  cursor: pointer;
+  opacity: 0.8;
+}
+.about-close:hover { opacity: 1; }
+.about-panel::backdrop { background: rgba(0, 0, 0, 0.25); }   /* dims the page behind */
+.about-panel h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.about-panel p  { margin: 0; font-size: 15px; line-height: 1.6; color: #444; }
+
+/* ---------- Bottom: floating controls ---------- */
+.controls {
+  position: fixed;           /* floats over the images, stays while scrolling */
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);   /* centres it */
+  z-index: 20;
+  width: min(760px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.controls-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.controls input,
+.controls select,
+.controls button {
+  height: 38px;
+  font: inherit;
+  font-size: 13px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+.controls button:hover,
+.controls select:hover { background: rgba(255, 255, 255, 0.95); }
+
+/* Dropdowns: hide the browser's own arrow and draw a neat one */
+.controls select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23161514' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* The search box, with the magnifying glass and image count inside it */
+.search-wrap {
+  position: relative;
+  flex: 1 1 auto;            /* takes the spare width in its row */
+  min-width: 0;
+}
+.search-wrap input {
+  width: 100%;
+  padding-left: 34px;        /* room for the icon */
+  padding-right: 96px;       /* room for the count */
+  cursor: text;
+}
+.search-wrap input:focus { outline: 2px solid rgba(0, 0, 0, 0.15); outline-offset: 1px; }
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  pointer-events: none;
+  z-index: 1;                /* keeps the icon above the search box */
+}
+#count {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #777;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- The grid ---------- */
+#grid {
+  display: grid;
+  /* As many columns as fit, each at least 220px wide.
+     Change 220px to make the thumbnails bigger or smaller. */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 48px 32px;            /* space between rows, then between columns */
+  /* top / sides / bottom: room so the title and the controls
+     never cover the first or last images */
+  padding: 90px 40px 150px;
+}
+
+/* ---------- Phones and narrow screens ---------- */
+@media (max-width: 640px) {
+  .site-title { top: 16px; left: 16px; font-size: 20px; }
+  .site-logo { height: 32px; }
+  .about-panel { width: calc(100vw - 24px); padding: 20px; }
+
+  .controls { bottom: 12px; }
+  .controls-row { flex-wrap: wrap; }            /* buttons drop onto a new line if needed */
+  .search-wrap { flex: 1 1 100%; }              /* search gets a full line of its own */
+  .controls-row > select,
+  .controls-row > button { flex: 1 1 auto; }
+
+  #grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 32px 16px;
+    padding: 70px 16px 220px;
+  }
+}
+
+.card {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+/* Are.na-style: every image sits in the same square space,
+   but keeps its own shape — tall images stay tall, wide stay wide.
+   Nothing is cropped. */
+.card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;       /* the square space each image sits in */
+  object-fit: contain;       /* fit the whole image inside, uncropped */
+  object-position: center;   /* centre it in the square */
+  display: block;
+  transition: opacity 0.2s;
+}
+
+.card:hover img { opacity: 0.8; }
+
+/* Caption: the image's title, always shown under the thumbnail.
+   Clicking the image still opens the full details. */
+.card .title {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #888;               /* caption colour */
+  text-align: center;        /* change to left to line captions up on the left */
+  white-space: nowrap;       /* long titles cut off with … on one line */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s;
+}
+
+.card:hover .title { color: #161514; }   /* darkens on hover */
+
+.card .author { display: none; }   /* Are.na shows just the title; delete this line to show authors */
+
+.empty { grid-column: 1 / -1; color: #888; text-align: center; padding: 60px 0; }
+
+/* ---------- The pop-up viewer ---------- */
+dialog {
+  border: none;
+  padding: 0;
+  width: min(760px, 92vw);   /* same width for every image, so it doesn't jump */
+  max-height: 92vh;
+}
+
+/* Everything inside the pop-up scrolls here, so long comment
+   threads never push it off the screen */
+.viewer-body {
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+#viewer-image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 0 auto;
+}
+
+#close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Previous / next arrows, on the left and right edges of the pop-up */
+dialog { overflow: visible; }      /* lets the arrows sit outside the white box */
+
+.viewer-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(180, 180, 180, 0.25);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  color: #161514;
+  cursor: pointer;
+}
+.viewer-arrow:hover { background: #fff; }
+.viewer-arrow[hidden] { display: none; }   /* hidden when only one image matches */
+#prev { left: -60px; }             /* distance outside the pop-up */
+#next { right: -60px; }
+
+#viewer-position { margin-top: 10px; font-size: 12px; color: #999; }
+
+/* On narrow screens there's no room outside the pop-up, so the arrows
+   move to its top-left corner (the close button stays top-right) */
+@media (max-width: 760px) {
+  .viewer-arrow { top: 10px; transform: none; width: 38px; height: 38px; box-shadow: none; }
+  #prev { left: 12px; }
+  #next { left: 56px; right: auto; }
+  .viewer-body { padding-top: 60px; }   /* room for the arrows above the image */
+}
+
+/* ---------- Archived comments ----------
+   Laid out like a Facebook thread: avatar, grey bubble with name
+   and text, date underneath, replies indented. Read-only. */
+#viewer-comments {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #eee;   /* a quiet line separating the record from the thread */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#viewer-comments[hidden] { display: none; }   /* no comments = nothing shown */
+
+.comment {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e4e6eb;
+  color: #65676b;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.reply .avatar { width: 24px; height: 24px; font-size: 11px; }
+
+.comment-main { min-width: 0; }
+
+.bubble {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #f0f2f5;
+}
+
+.comment-name {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #161514;
+}
+
+.comment-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #161514;
+  white-space: pre-line;        /* keeps line breaks typed in the spreadsheet */
+  overflow-wrap: anywhere;
+}
+
+/* The English translation, shown underneath the original */
+.comment-translation {
+  margin: 6px 0 0;
+  padding-left: 8px;
+  border-left: 2px solid #d4d6da;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #65676b;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.comment-date {
+  margin: 3px 0 0 12px;
+  font-size: 12px;
+  color: #8a8d91;
+}
+
+/* Replies sit under the comment they answer */
+.replies {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.viewer-info h2 { font-size: 20px; margin: 16px 0 4px; }
+.viewer-info p { margin: 4px 0; color: #555; font-size: 14px; }
+
+.tag {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #f0f0f0;
+  font-size: 12px;
+  cursor: pointer;
+}
+.tag:hover { background: #e2e2e2; }
+
+/* ---------- Blue controls (both views) ----------
+   The search box, image count, buttons, dropdowns, info button, zoom
+   buttons and view switch all use --accent, set at the top of this file.
+   For the dropdown arrows, also change 1877f2 in the arrow's line below
+   (after %23). */
+.controls input,
+.controls input::placeholder,
+.controls select,
+.controls button,
+.search-icon,
+#count,
+.view-switch,
+.zoom-controls button {
+  color: var(--accent);
+}
+.controls input::placeholder { opacity: 0.75; }
+.controls select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231877f2' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+/* ---------- Picked tags, labels and collections (both views) ----------
+   Each pick from the dropdowns shows here as a chip; click it to remove it.
+   Images must have ALL the picked chips to stay. See multi-filter.js. */
+.picked-row { flex-wrap: wrap; }
+.picked-row[hidden] { display: none; }
+.controls .picked-chip,
+.controls .picked-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.controls .picked-chip {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
+.controls .picked-chip b { font-weight: normal; font-size: 15px; line-height: 1; opacity: 0.8; }
+.controls .picked-chip:hover { background: var(--accent); }
+.controls .picked-chip:hover b { opacity: 1; }
+.controls .picked-clear {
+  border: 1px solid var(--accent);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--accent);
+}
+.controls .picked-clear:hover { background: #fff; }

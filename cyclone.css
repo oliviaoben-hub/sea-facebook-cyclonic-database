@@ -1,0 +1,242 @@
+/* =========================================================
+   Cyclone view — styles
+   Builds on style.css (fonts, glass buttons, controls).
+   ========================================================= */
+
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--sea, #ffffff); }   /* the grid colour, set in cyclone.js */
+
+/* The window onto the storm */
+#storm {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#storm.dragging { cursor: grabbing; }
+
+/* Everything in the storm hangs off this centre point */
+#field {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* The blue grid: fills the screen behind the storm. cyclone.js sets the
+   line spacing and moves it with the map, so it stays crisp at any zoom. */
+.storm-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The background map: centred on the eye, on top of the grid */
+.storm-map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  max-width: none;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Each image. Its box is always the same size; cyclone.js scales it
+   (bigger near the eye) and moves it every frame. */
+.bit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 170px;
+  height: 170px;
+  margin: -85px 0 0 -85px;       /* positioned by its centre */
+  padding: 0;
+  border: none;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.bit img {
+  max-width: 170px;
+  max-height: 170px;
+  width: auto;
+  height: auto;
+  display: block;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Comment images: debris, marked with a small speech bubble */
+.bit.debris img { border-radius: 8px; }
+.bit.debris::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z' fill='none' stroke='%23161514' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center no-repeat;
+}
+
+/* Hover caption: the same look as the wall view's captions (12px,
+   plain dark text, no box). The images in the storm are shrunk, so the
+   sizes are divided by --shrink (set in cyclone.js) to come out at the
+   same size on screen as on the wall. */
+.bit .cap {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: calc(10px / var(--shrink, 1));
+  font-family: var(--font);   /* the site font, set at the top of style.css */
+  font-size: calc(12px / var(--shrink, 1));
+  line-height: 1.3;
+  color: #161514;
+  text-align: center;
+  white-space: nowrap;
+  max-width: calc(220px / var(--shrink, 1));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.bit:hover .cap, .bit:focus-visible .cap { opacity: 1; }
+.bit:hover { z-index: 100000 !important; }
+
+/* Images that don't match a filter: faded, not clickable */
+.bit.faded { pointer-events: none; }
+
+/* ---------- The eye ---------- */
+/* The eye follows the storm when you drag or zoom; cyclone.js sets
+   its position and size every frame */
+#eye {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 15;
+  width: 200px;
+  height: 200px;
+  will-change: transform;
+  border: none;
+  border-radius: 50%;
+  /* a soft glow in the sea colour, so the title reads clearly */
+  background: radial-gradient(circle, var(--sea, #fff) 0%, var(--sea, #fff) 45%, transparent 72%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  pointer-events: none;   /* not clickable: dragging and zooming pass through to the storm */
+}
+.eye-title {
+  max-width: 130px;
+  font-family: var(--title-font);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: #161514;
+}
+
+/* With a logo (see EYE SETTINGS in cyclone.js): no circle, just the logo */
+#eye.has-logo {
+  background: none;
+  border-radius: 0;
+}
+#eye.has-logo .eye-title {
+  /* hidden from view but still read out by screen readers */
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.eye-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* The About panel opens in the centre of the screen when you click the
+   title logo, using .about-panel from style.css, the same as the wall view */
+#eye-about h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+#eye-about p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: #444; }
+
+/* Link back to the normal wall, top right */
+.view-switch {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 20;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.view-switch:hover { background: rgba(255, 255, 255, 0.95); }
+
+/* ---------- Pop-up for a clicked image ---------- */
+#cy-viewer {
+  border: none;
+  padding: 0;
+  width: min(640px, 92vw);
+  max-height: 92vh;
+}
+#cy-viewer::backdrop { background: rgba(0, 0, 0, 0.55); }
+.cy-body { max-height: 92vh; overflow-y: auto; padding: 24px; }
+.cy-close {
+  position: absolute; top: 8px; right: 12px; z-index: 2;
+  border: none; background: none; font-size: 28px; cursor: pointer;
+}
+#cy-image { display: block; max-width: 100%; max-height: 60vh; margin: 0 auto; }
+#cy-title { font-size: 20px; margin: 16px 0 4px; }
+#cy-meta { margin: 4px 0; color: #555; font-size: 14px; }
+#cy-tags .tag { cursor: default; }
+
+#cy-comments { margin-top: 18px; padding-top: 16px; border-top: 1px solid #eee; display: flex; flex-direction: column; gap: 12px; }
+#cy-comments[hidden] { display: none; }
+.cy-comment { background: #f0f2f5; border-radius: 14px; padding: 8px 12px; }
+.cy-comment.reply { margin-left: 32px; }
+.cy-comment b { display: block; font-size: 13px; margin-bottom: 2px; }
+.cy-comment p { margin: 0; font-size: 14px; line-height: 1.4; white-space: pre-line; }
+.cy-comment .tr { margin-top: 4px; padding-left: 8px; border-left: 2px solid #d4d6da; color: #65676b; font-size: 13px; }
+.cy-comment img { display: block; margin-top: 6px; max-width: 200px; max-height: 200px; border-radius: 10px; }
+.cy-comment small { display: block; margin-top: 3px; color: #8a8d91; font-size: 12px; }
+
+@media (max-width: 640px) {
+  .view-switch { top: 12px; right: 12px; }
+  .eye-title { font-size: 14px; max-width: 100px; }
+}
+
+/* The note that shows map numbers after Alt / Option + click */
+.spot-note {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #161514;
+  color: #fff;
+  font-size: 13px;
+  font-family: ui-monospace, Menlo, monospace;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.spot-note.on { opacity: 1; }
+.spot-note::after { content: "  copied: paste into TRACK.points"; font-family: var(--font); color: #aaa; }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEA Facebook Database</title>
+
+  <!-- FONTS: to use a Google Font, paste its <link> lines here
+       (see the instructions at the top of style.css). Example:
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  --> 
+  <link rel="stylesheet" href="https://use.typekit.net/dni4kqb.css">   <!-- Adobe Fonts: Prestige Elite Std -->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP: the title logo (top left). Click it for the About panel. -->
+  <!-- TITLE LOGO: the logo is images/title-logo-trimmed.png
+       (or change the file name below). If the file isn't there, the title
+       shows as text instead. -->
+  <!-- Clicking the title logo opens and closes the About panel.
+       Clicking anywhere outside the panel closes it too. -->
+  <h1 class="site-title">
+    <button class="site-title-button" popovertarget="about" aria-label="Southeast Asian Facebook Database: open About">
+      <img class="site-logo" src="images/title-logo-trimmed.png" alt="" onerror="this.remove()">
+      <span class="site-title-text">Southeast Asian Facebook Database</span>
+    </button>
+  </h1>
+
+
+  <!-- The description panel. Hidden until the title logo is clicked. -->
+  <div id="about" class="glass about-panel" popover>
+    <button class="about-close" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
+    <h2>About</h2>
+    <p>This visual database compiles Filipino, Indonesian, and Vietnamese images from the late 1950s to early 1990s, specifically found on Facebook Nostalgia Groups. At a time defined by dictatorship and war, shared civilian cultures were lost to ultimately successful attempts at national identity building and trauma, and thus national amnesia. On Facebook Nostalgia Groups, however, these countries are documented from the ground up, exhibiting facets of lesser-seen visual cultures - from personal archives to found imagery - curated by the common civilian. Rather than storing these images in a fixed order, the database takes the form of a tropical cyclone: images are pulled apart and gathered into new arrangements with every visit, reflecting how memory in Southeast Asia has survived - not kept still, but retold, copied, and shared. </p>
+  </div>
+
+  <!-- The grid of images. app.js fills this in. -->
+  <main id="grid"></main>
+
+  <!-- BOTTOM: the floating controls -->
+  <nav class="controls" aria-label="Search and filters">
+    <div class="controls-row">
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/>
+        </svg>
+        <input id="search" class="glass" type="search" placeholder="Search titles, authors, tags…">
+        <span id="count">Loading…</span>
+      </div>
+
+      <select id="sort" class="glass">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A–Z</option>
+        <option value="author">Author A–Z</option>
+      </select>
+
+      <button id="shuffle" class="glass">Shuffle</button>
+      <button id="reset" class="glass">Reset</button>
+    </div>
+
+    <div class="controls-row">
+      <select id="filter-tag" class="glass">
+        <option value="">All tags</option>
+      </select>
+
+      <select id="filter-label" class="glass">
+        <option value="">All labels</option>
+      </select>
+
+      <select id="filter-collection" class="glass">
+        <option value="">All collections</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- The pop-up that opens when you click an image. Hidden until then. -->
+  <dialog id="viewer">
+    <button id="close" aria-label="Close">×</button>
+
+    <!-- Previous / next arrows -->
+    <button id="prev" class="viewer-arrow" aria-label="Previous image">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg>
+    </button>
+    <button id="next" class="viewer-arrow" aria-label="Next image">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg>
+    </button>
+
+    <div class="viewer-body">
+      <img id="viewer-image" alt="">
+      <div class="viewer-info">
+        <h2 id="viewer-title"></h2>
+        <p id="viewer-meta"></p>
+        <p id="viewer-tags"></p>
+        <p id="viewer-position"></p>
+      </div>
+
+      <!-- The archived comments for this image. app.js fills this in from data/comments.csv -->
+      <div id="viewer-comments" hidden></div>
+    </div>
+  </dialog>
+
+  <script src="multi-filter.js"></script>   <!-- lets the tag, label and collection menus hold several picks -->
+  <script src="app.js"></script>
+</body>
+</html>

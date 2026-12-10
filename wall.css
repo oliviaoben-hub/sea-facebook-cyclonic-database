@@ -1,0 +1,154 @@
+/* =========================================================
+   The draggable wall
+   Replaces the grid: images sit on a big surface you drag around.
+   app.js loads this file automatically, after style.css,
+   so these rules win over the old grid rules.
+   Sizes and spacing are set in app.js (see WALL SETTINGS).
+   ========================================================= */
+
+/* ---------- The draggable wall ----------
+   #grid is the window you look through; .wall is the big surface
+   behind it that moves when you drag. Sizes and spacing are set
+   in app.js (see WALL SETTINGS near the top). */
+html, body { height: 100%; overflow: hidden; }   /* the wall moves, not the page */
+
+#grid {
+  display: block;
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;        /* lets fingers drag the wall instead of scrolling the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+#grid.dragging, #grid.dragging .card { cursor: grabbing; }
+
+/* An image while you're moving it: lifted slightly with a soft shadow */
+.wall .card { transition: filter 0.15s; }
+.wall .card.lifted { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22)); }
+
+.wall {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;     /* zoom is measured from the wall's top-left corner */
+  will-change: transform;    /* smoother movement */
+}
+
+.wall .card {
+  position: absolute;
+  transform: translate(-50%, -50%);   /* each image is placed by its centre */
+  width: auto;
+  cursor: grab;              /* images can be picked up and moved */
+  touch-action: none;
+}
+
+/* Each image keeps its own shape, inside a box of the size app.js gives it */
+.wall .card img {
+  width: auto;
+  height: auto;
+  max-width: var(--size);
+  max-height: var(--size);
+  aspect-ratio: auto;
+  -webkit-user-drag: none;   /* stops the browser dragging a copy of the image */
+}
+.wall .card .title { max-width: var(--size); margin-left: auto; margin-right: auto; }
+
+/* A grey placeholder square until each image has loaded */
+.wall .card img:not(.loaded) {
+  width: var(--size);
+  height: var(--size);
+  background: #f2f2f2;
+}
+
+
+/* Message shown when nothing matches, in the middle of the screen */
+#grid .empty {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(480px, 90vw);
+  margin: 0;
+  padding: 0;
+  color: #888;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  #grid { padding: 0; }
+}
+
+/* Zoom buttons, under the info button in the top-right corner */
+.zoom-controls {
+  position: fixed;
+  top: 68px;
+  right: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zoom-controls button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.zoom-controls button:hover { background: rgba(255, 255, 255, 0.95); }
+
+@media (max-width: 640px) {
+  .zoom-controls { top: 58px; right: 12px; }
+}
+
+/* Captions are hidden until you hover over an image (or tab to it
+   with the keyboard). Delete this block to show them all the time. */
+.wall .card .title {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.wall .card:hover .title,
+.wall .card:focus-visible .title,
+.wall .card.lifted .title {
+  opacity: 1;
+}
+
+/* "Cyclone view" button, top right */
+.view-switch {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 20;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.view-switch:hover { background: rgba(255, 255, 255, 0.95); }
+
+@media (max-width: 640px) {
+  .view-switch { top: 12px; right: 12px; }
+}
+
+/* The blue grid behind the wall: a very large sheet, centred on the
+   middle of the wall. Colours and spacing are set in app.js (GRID SETTINGS). */
+body { background: var(--sea, #ffffff); }
+.wall-grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24000px;
+  height: 24000px;
+  margin: -12000px 0 0 -12000px;
+  transform-origin: 12000px 12000px;
+  pointer-events: none;
+  will-change: transform;
+}
