@@ -179,7 +179,7 @@ body {
 .search-wrap input {
   width: 100%;
   padding-left: 34px;        /* room for the icon */
-  padding-right: 96px;       /* room for the count */
+  padding-right: 150px;      /* room for the longest count ("203 of 203 images"), so the clear × sits to its left */
   cursor: text;
 }
 .search-wrap input:focus { outline: 2px solid rgba(0, 0, 0, 0.15); outline-offset: 1px; }
